@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Christmas Birthday</title>
+<link rel="stylesheet" href="celebration.css">
+<script src="opening.js" defer></script>
+<link rel="stylesheet" href="typography.css">
+</head>
+<body class="opening">
+<main class="invitation">
+  <p class="kicker">A Christmas birthday surprise</p>
+  <section id="question">
+    <div class="ornament" aria-hidden="true">♥</div>
+    <h1>Do you love me?</h1>
+    <div class="choices">
+      <button id="yes" class="pill">Yes</button>
+      <button id="no" class="pill secondary">No</button>
+    </div>
+    <p id="tease" aria-live="polite"></p>
+  </section>
+  <p id="loading" class="loading" role="status" hidden><span aria-hidden="true">♥</span> Wrapping your surprise…</p>
+  <section id="result" hidden>
+    <div class="ornament" aria-hidden="true">✦</div>
+    <h1>I knew it! 😍</h1>
+    <p>There’s something waiting for you under the tree.</p>
+    <a class="pill" id="continue" href="tree.html">See the Christmas tree</a>
+  </section>
+</main>
+</body>
+</html>
+

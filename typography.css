@@ -1,18 +1,2 @@
 @import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@400..700&display=swap");
 :root { --site-font: "Quicksand", "Trebuchet MS", system-ui, sans-serif; }
-
-.music-toggle {
-  position: fixed;
-  z-index: 30;
-  top: max(.65rem, env(safe-area-inset-top));
-  right: max(.65rem, env(safe-area-inset-right));
-  padding: .4rem .7rem;
-  border: 1px solid #f3ce9370;
-  border-radius: 999px;
-  background: #18131ce8;
-  color: #fff0dc;
-  font: 700 .85rem var(--site-font);
-  cursor: pointer;
-}
-.music-toggle:focus-visible { outline: 2px solid #fff0dc; outline-offset: 3px; }
-.tree-content h1 { margin-top: 2rem; }

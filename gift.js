@@ -77,6 +77,7 @@ function paginateMessage() {
 
 function showMessagePage(index) {
   pageIndex = index;
+  $("#dearTo").parentElement.hidden = index !== 0;
   const words = messagePages[index];
   const last = index === messagePages.length - 1;
   msgEl.textContent = "";

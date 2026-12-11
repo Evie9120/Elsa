@@ -21,8 +21,8 @@ function fit() {
 // ================= Card content (read from the URL) =================
 const DEFAULTS = {
   to: "Elsa",
-  msg: "Happy birthday, my love! May your day feel as warm as Christmas lights and as sweet as the first slice of cake. I am so glad I get to celebrate you.",
-  from: "Stella",
+  msg: "Happy 23rd birthday, to my bestest friend. I know this year has alot of ups and downs for you and I know I can't always help you no matter how hard I try, but you should always remember that you are the brightest star in my sky. You are the person I most cherish and I will always believe in you. I will forever be grateful that you are my friend, and nothing will ever change that. Thank you for being born, thank you for being you.",
+  from: "Your Dear Friend",
 };
 
 const params = new URLSearchParams(location.search);
@@ -43,7 +43,6 @@ function render() {
 
   $("#dateText").textContent = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
 
-  // split the message into words so they can fade in one by one
   msgEl.textContent = "";
   const words = data.msg.split(/\s+/).filter(Boolean);
   words.forEach((word, i) => {

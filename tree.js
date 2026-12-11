@@ -1,3 +1,9 @@
+/*
+  ASCII Christmas Tree
+  Made by @coding.stella
+  © 2026 Coding Stella. All rights reserved.
+*/
+
 const cv = document.getElementById("scene");
 const ctx = cv.getContext("2d");
 const off = document.createElement("canvas");
@@ -78,7 +84,7 @@ function resize() {
 }
 
 function build() {
-  const rand = rng(23);
+  const rand = rng(2026);
   const coneR = (u) => R * u * (0.84 + 0.16 * ((u * 6) % 1));
 
   const add = (p) => {
@@ -354,7 +360,7 @@ function buildSnow(rand) {
 }
 
 function buildText() {
-  const lines = [["H A P P Y   B I R T H D A Y", "#ff4d5e"], ["2 0 2 6", "#ffd84a"]];
+  const lines = [["M E R R Y   C H R I S T M A S", "#ff4d5e"], ["2 0 2 6", "#ffd84a"]];
   const baseRow = Math.min(ROWS - 4, Math.round((CY + 1.62 * SCALE) / CH));
   textCells = [];
   let idx = 0;

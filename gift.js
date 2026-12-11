@@ -43,8 +43,44 @@ function render() {
 
   $("#dateText").textContent = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
 
+  paginateMessage();
+}
+
+let messagePages = [];
+let pageIndex = 0;
+const pageControls = $("#letterPages");
+const previousPage = $("#previousPage");
+const nextPage = $("#nextPage");
+
+function paginateMessage() {
+  const words = data.msg.trim().split(/\s+/);
+  msgEl.textContent = words.join(" ");
+  messagePages = [];
+
+  if (msgEl.scrollHeight <= 188) {
+    messagePages.push(words);
+  } else {
+    let page = [];
+    for (const word of words) {
+      msgEl.textContent = [...page, word].join(" ");
+      if (page.length && msgEl.scrollHeight > 152) {
+        messagePages.push(page);
+        page = [];
+      }
+      page.push(word);
+    }
+    messagePages.push(page);
+  }
+
+  showMessagePage(0);
+}
+
+function showMessagePage(index) {
+  pageIndex = index;
+  const words = messagePages[index];
+  const last = index === messagePages.length - 1;
   msgEl.textContent = "";
-  const words = data.msg.split(/\s+/).filter(Boolean);
+
   words.forEach((word, i) => {
     const span = document.createElement("span");
     span.className = "w";
@@ -52,9 +88,29 @@ function render() {
     span.style.setProperty("--i", i);
     msgEl.append(span, " ");
   });
-  letter.style.setProperty("--sign-delay", `${words.length * 55 + 800}ms`);
+
+  msgEl.classList.toggle("continued-message", messagePages.length > 1);
+  letter.style.setProperty("--sign-delay", index === 0 ? `${words.length * 55 + 800}ms` : "0ms");
+  $("#fromName").parentElement.hidden = !last;
+  pageControls.hidden = messagePages.length <= 1;
+  previousPage.disabled = index === 0;
+  nextPage.disabled = last;
+  $("#pageNumber").textContent = `${index + 1} / ${messagePages.length}`;
 }
 
+function flipMessagePage(index) {
+  if (index < 0 || index >= messagePages.length) return;
+  showMessagePage(index);
+  if (!reduceMotion) letter.animate(
+    [{ transform: "perspective(650px) rotateY(-24deg)", opacity: .35 }, { transform: "none", opacity: 1 }],
+    { duration: 280, easing: "ease-out" }
+  );
+  if (index > 0 && nextPage.disabled) previousPage.focus();
+  else if (index === 0) nextPage.focus();
+}
+
+previousPage.addEventListener("click", () => flipMessagePage(pageIndex - 1));
+nextPage.addEventListener("click", () => flipMessagePage(pageIndex + 1));
 // ================= Confetti =================
 function setupCanvas(canvas) {
   const ctx = canvas.getContext("2d");
@@ -265,7 +321,8 @@ async function openGift() {
 
 gift.addEventListener("click", openGift);
 
-card.addEventListener("click", () => {
+card.addEventListener("click", (event) => {
+  if (event.target.closest("#letterPages")) return;
   if (stage.classList.contains("card-out")) card.classList.toggle("flipped");
 });
 

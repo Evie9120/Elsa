@@ -8,8 +8,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="gift.css" />
 <link rel="stylesheet" href="typography.css">
+<script src="music.js" defer></script>
 </head>
-<body>
+<body data-music="kiss-the-rain.mp3">
   <!-- confetti behind the box and card -->
   <canvas id="confettiBack" aria-hidden="true"></canvas>
 
@@ -41,6 +42,11 @@
               <span class="sign-name" id="fromName">Stella</span>
             </p>
           </div>
+          <nav class="letter-pages" id="letterPages" aria-label="Message pages" hidden>
+            <button type="button" id="previousPage">Previous</button>
+            <span id="pageNumber" aria-live="polite"></span>
+            <button type="button" id="nextPage">Flip page</button>
+          </nav>
           <p class="letter-date" id="dateText"></p>
         </div>
       </div>

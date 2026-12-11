@@ -548,3 +548,13 @@ button {
 
 
 .stage > .intro .eyebrow, .stage > .intro .intro-name, .stage > .hint { color: #fff0e8; }
+.letter-pages[hidden], .letter .sign[hidden] { display: none; }
+.letter-pages { display: flex; align-items: center; justify-content: space-between; gap: .35rem; margin: 0 0 10px; }
+.letter-pages button { padding: .3rem .45rem; border: 1px solid #c9becb; border-radius: .4rem; background: #f8edf5; color: var(--ink); font-size: 12px; cursor: pointer; }
+.letter-pages button:disabled { opacity: .45; cursor: default; }
+#pageNumber { font-size: 12px; color: var(--ink-2); }
+.msg .w { max-width: 100%; }
+.write .continued-message .w { opacity: 1; animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .write .msg .w, .write .sign { opacity: 1; animation: none; }
+}

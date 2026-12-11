@@ -31,3 +31,43 @@ yes.addEventListener("click", () => {
   }, delay);
 });
 
+
+// Keep the audio owner alive while the visitor moves from the invitation to the tree.
+const invitation = document.querySelector(".invitation");
+let treeFrame;
+
+function syncTreeScene() {
+  const showTree = new URLSearchParams(location.search).get("scene") === "tree";
+  invitation.hidden = showTree;
+  document.title = showTree ? "Have a Merry Birthday" : "A Christmas Birthday";
+
+  if (showTree) {
+    if (!treeFrame) {
+      treeFrame = document.createElement("iframe");
+      treeFrame.className = "birthday-tree-frame";
+      treeFrame.title = "Have a merry birthday";
+      treeFrame.src = "tree.html?embedded=1";
+      document.body.append(treeFrame);
+    }
+    treeFrame.focus();
+  } else if (treeFrame) {
+    treeFrame.remove();
+    treeFrame = undefined;
+    (result.hidden ? yes : document.querySelector("#continue")).focus();
+  }
+}
+
+document.addEventListener("click", event => {
+  const link = event.target.closest('a[href="tree.html"]');
+  if (!link || event.defaultPrevented || event.button !== 0 ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+  event.preventDefault();
+  const url = new URL(location.href);
+  url.searchParams.set("scene", "tree");
+  history.pushState(null, "", url);
+  syncTreeScene();
+});
+
+addEventListener("popstate", syncTreeScene);
+syncTreeScene();

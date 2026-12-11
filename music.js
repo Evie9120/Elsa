@@ -1,47 +1,58 @@
 const track = document.body.dataset.music;
-const player = new Audio(track);
-player.loop = true;
-player.autoplay = true;
-player.volume = 0.35;
-
+const embeddedTree = window.parent !== window &&
+  document.body.classList.contains("tree") &&
+  new URLSearchParams(location.search).has("embedded");
+const player = embeddedTree ? null : new Audio(track);
 const positionKey = "birthday-position:" + track;
 
-function readMusicState(key) {
-  try { return sessionStorage.getItem(key); } catch { return null; }
-}
-
-function saveMusicState(key, value) {
-  try { sessionStorage.setItem(key, value); } catch { /* Playback works without storage. */ }
-}
-
 function playMusic() {
-  if (player.paused) player.play().catch(() => {
-    // A browser can require a gesture before allowing audible playback.
+  if (player?.paused) player.play().catch(() => {
+    // Audible autoplay can require a gesture after opening or refreshing the site.
   });
 }
+
 function resumeMusic() {
-  const position = Number(readMusicState(positionKey));
-  if (position > 0 && position < player.duration) player.currentTime = position;
+  try {
+    const position = Number(sessionStorage.getItem(positionKey));
+    if (position > 0 && position < player.duration) player.currentTime = position;
+  } catch { /* Playback also works without storage. */ }
 }
 
-player.addEventListener("loadedmetadata", resumeMusic);
-document.addEventListener("click", event => {
-  const link = event.target.closest("a");
-  // Capture the old page's playback time before a same-tab link navigates.
-  if (link) saveMusicState(positionKey, String(player.currentTime));
-  playMusic();
-});
+function saveMusicPosition() {
+  if (player.readyState === 0) return;
+  try {
+    sessionStorage.setItem(positionKey, String(player.currentTime));
+  } catch { /* Playback also works without storage. */ }
+}
 
-addEventListener("pagehide", () => {
-  saveMusicState(positionKey, String(player.currentTime));
-  player.pause();
-});
-
-addEventListener("pageshow", event => {
-  if (event.persisted) {
-    resumeMusic();
-    playMusic();
+if (embeddedTree) {
+  for (const gesture of ["click", "keydown"]) {
+    document.addEventListener(gesture, () => {
+      try {
+        window.parent.document.dispatchEvent(new Event("birthday-tree-gesture"));
+      } catch { /* The tree can be displayed in a separate origin. */ }
+    }, true);
   }
-});
+} else {
+  player.loop = true;
+  player.autoplay = true;
+  player.volume = 0.35;
 
-playMusic();
+  player.addEventListener("loadedmetadata", resumeMusic);
+  for (const gesture of ["click", "keydown", "birthday-tree-gesture"]) {
+    document.addEventListener(gesture, playMusic, true);
+  }
+
+  addEventListener("pagehide", () => {
+    saveMusicPosition();
+    player.pause();
+  });
+  addEventListener("pageshow", event => {
+    if (event.persisted) {
+      resumeMusic();
+      playMusic();
+    }
+  });
+
+  playMusic();
+}
